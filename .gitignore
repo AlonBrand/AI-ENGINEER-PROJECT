@@ -1,0 +1,29 @@
+# Secrets: real keys live only in .env, never in git.
+.env
+.env.*
+!.env.example
+credentials/
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local databases: rebuilt from data/db/*.sql, so never committed.
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Large recordings
+*.mp4
