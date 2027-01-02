@@ -1,0 +1,26 @@
+[project]
+name = "novaops"
+version = "0.1.0"
+description = "NovaOps agents: Maya (HR onboarding) and the Webex access workflow."
+requires-python = ">=3.12,<3.13"
+
+# Each phase adds only the packages it uses.
+dependencies = [
+    "boto3",          # Amazon Bedrock: Nova (text) and Titan (embeddings)
+    "python-dotenv",  # loads .env in local development
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/novaops"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: calls real cloud services; run with `uv run pytest -m live`"]
